@@ -14,7 +14,7 @@
            <h1 class="brand-name">RICHE MEDICAL</h1>
            <p class="tagline">Excellence médicale • Soins personnalisés • Votre santé, notre priorité absolue</p>
            
-           <a href="#appointment" class="cta-button">Prendre rendez-vous maintenant</a>
+           <a href="#contact-form" class="cta-button">Prendre rendez-vous maintenant</a>
        </div>
    </section>
 
@@ -63,7 +63,7 @@
    </section>
 
    <!-- Form Section Ultra-Premium -->
-   <section id="appointment" class="form-section">
+   <section id="" class="form-section">
        <div class="container">
            <div class="form-container" data-aos="fade-up">
                
@@ -78,8 +78,7 @@
                    <ul style="margin: 1rem 0 0 2rem; line-height: 1.8;">
                        <li><strong>Confirmation rapide :</strong> Réponse sous 2h en période ouvrée</li>
                        <li><strong>Vérifiez vos emails :</strong> Pensez à consulter vos spams</li>
-                       <li><strong>Urgences :</strong> Contactez-nous au <strong>+33 1 XX XX XX XX</strong></li>
-                       <li><strong>Préparation :</strong> Apportez vos derniers résultats médicaux</li>
+                       <li><strong>Contacts :</strong> Contactez-nous au <strong>+221 774288396</strong></li>
                    </ul>
                </div>
                
@@ -112,7 +111,6 @@
                                <option value="Tension artérielle">🩺 Mesure de tension artérielle</option>
                                <option value="Glycémie">🩸 Contrôle de glycémie</option>
                                <option value="Conseils nutrition">🥗 Conseils nutritionnels</option>
-                               <option value="Autre">🏥 Consultation générale</option>
                            </select>
                        </div>
                        
@@ -126,7 +124,7 @@
                        
                        <div class="form-group full-width">
                            <label class="form-label" for="message">💬 Détails de votre demande *</label>
-                           <textarea id="message" name="message" class="form-input form-textarea" placeholder="Décrivez vos symptômes, préoccupations de santé, antécédents médicaux pertinents ou toute information importante pour votre consultation..." required></textarea>
+                           <textarea id="message" name="message" class="form-input form-textarea" placeholder="Décrivez vos symptômes, préoccupations de santé, antécédents médicaux pertinents ou toute information importante pour votre consultation..." ></textarea>
                        </div>
                    </div>
                    

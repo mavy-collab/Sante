@@ -235,14 +235,10 @@ function getStatusIcon($status) {
 
 function getservives() {
     return [
-        'consultation_generale' => 'Consultation générale',
-        'cardiologie' => 'Cardiologie',
-        'dermatologie' => 'Dermatologie',
-        'pediatrie' => 'Pédiatrie',
-        'gynecologie' => 'Gynécologie',
-        'orthopedie' => 'Orthopédie',
-        'ophtalmologie' => 'Ophtalmologie',
-        'dentaire' => 'Soins dentaires'
+        'mesure de tension arterielle' => 'Mesure de tension artérielle',
+        'controle de glycémie' => 'Contrôle de glycémie',
+        'conseils hygiono-diététique' => 'Conseils hygiono-diététique',
+        'autres demandes' => 'Autres demandes'
     ];
 }
 
@@ -623,26 +619,26 @@ if (isset($_GET['success'])) {
             letter-spacing: 0.5px;
         }
 
-      .status-en.attente {
-    background: linear-gradient(135deg, #fed7aa, #fdba74);
-    color: #9a3412;
-}
+        .status-en.attente {
+            background: linear-gradient(135deg, #fed7aa, #fdba74);
+            color: #9a3412;
+        }
 
-.status-confirmé {
-    background: linear-gradient(135deg, #bbf7d0, #86efac);
-    color: #166534;
-}
+        .status-confirmé {
+            background: linear-gradient(135deg, #bbf7d0, #86efac);
+            color: #166534;
+        }
 
-.status-annulé {
-    background: linear-gradient(135deg, #fecaca, #fca5a5);
-    color: #991b1b;
-}
+        .status-annulé {
+            background: linear-gradient(135deg, #fecaca, #fca5a5);
+            color: #991b1b;
+        }
 
-/* Gestion des statuts vides */
-.status- {
-    background: linear-gradient(135deg, #fed7aa, #fdba74);
-    color: #9a3412;
-}
+        /* Gestion des statuts vides */
+        .status- {
+            background: linear-gradient(135deg, #fed7aa, #fdba74);
+            color: #9a3412;
+        }
 
         .actions-group {
             display: flex;
@@ -681,6 +677,11 @@ if (isset($_GET['success'])) {
             color: white;
         }
 
+        .btn-view {
+            background: var(--primary);
+            color: white;
+        }
+
         .action-btn:hover {
             transform: translateY(-2px);
             box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
@@ -706,9 +707,11 @@ if (isset($_GET['success'])) {
             padding: 40px;
             border-radius: 20px;
             width: 90%;
-            max-width: 500px;
+            max-width: 800px;
             box-shadow: var(--shadow);
             border: 1px solid var(--border-light);
+            max-height: 90vh;
+            overflow-y: auto;
         }
 
         .modal-title {
@@ -750,16 +753,40 @@ if (isset($_GET['success'])) {
             box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
         }
 
-        .modal-actions {
+        .message-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .message-meta {
             display: flex;
             justify-content: space-between;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .message-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+
+        .modal-actions {
+            display: flex;
+            justify-content: flex-end;
             gap: 15px;
             margin-top: 30px;
         }
 
         .modal-actions .action-btn {
-            flex: 1;
-            justify-content: center;
             padding: 15px;
             font-size: 1rem;
         }
@@ -823,38 +850,126 @@ if (isset($_GET['success'])) {
                 flex-direction: column;
             }
         }
+
+        /* Améliorations pour petits écrans */
+        @media (max-width: 600px) {
+            .container {
+                padding: 10px;
+                margin: 5px;
+                border-radius: 10px;
+            }
+            
+            .header {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .stat-card {
+                padding: 15px;
+            }
+            
+            .table-cell {
+                padding: 8px;
+                font-size: 0.8rem;
+            }
+            
+            .user-avatar {
+                width: 30px;
+                height: 30px;
+                font-size: 0.7rem;
+            }
+            
+            .actions-group {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                padding: 6px;
+                font-size: 0.7rem;
+            }
+        }
+        
+        /* Correction spécifique pour le statut */
+        .status-en.attente,
+        .status-en\ attente {
+            background: linear-gradient(135deg, #fed7aa, #fdba74);
+            color: #9a3412;
+        }
+        
+        /* Empêcher le débordement horizontal */
+        html, body {
+            overflow-x: hidden;
+            width: 100%;
+        }
+        
+        /* Amélioration de la lisibilité sur mobile */
+        @media (max-width: 480px) {
+            .filter-input, .form-input {
+                padding: 10px;
+            }
+            
+            .stat-number {
+                font-size: 1.8rem;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 20px 15px;
+            }
+        }
+        
+        /* Correction pour les tableaux sur mobile */
+        .table-wrapper {
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        /* Ajustement des icônes */
+        @media (max-width: 768px) {
+            .stat-icon {
+                font-size: 1.8rem;
+            }
+            
+            .table-header th i {
+                display: none;
+            }
+        }
     </style>
 </head>
 <body>
     <div class="container">
 
-       <!-- Dans administrateur.php, ajoutez dans le header -->
-<header class="header">
-    <div style="display: flex; justify-content: space-between; align-items: center;">
-        <div>
-            <h1 class="main-title">
-                <i class="fas fa-calendar-check"></i> 
-                Gestion des Rendez-vous
-            </h1>
-            <p class="subtitle">Interface d'administration médicale</p>
-        </div>
-        
-        <!-- NOUVEAU: Bouton de déconnexion -->
-        <div style="display: flex; align-items: center; gap: 15px;">
-            <span style="color: var(--text-light); font-size: 0.9rem;">
-                <i class="fas fa-user"></i>
-                Bienvenue, <?= sanitizeText($_SESSION['admin_nom_complet'] ?? 'Admin') ?>
-            </span>
-            <a href="deconnexion.php" 
-               class="action-btn btn-cancel" 
-               onclick="return confirm('Êtes-vous sûr de vouloir vous déconnecter ?')"
-               style="text-decoration: none; padding: 10px 15px;">
-                <i class="fas fa-sign-out-alt"></i>
-                Déconnexion
-            </a>
-        </div>
-    </div>
-</header>
+        <!-- Dans administrateur.php, ajoutez dans le header -->
+        <header class="header">
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <div>
+                    <h1 class="main-title">
+                        <i class="fas fa-calendar-check"></i> 
+                        Gestion des Rendez-vous
+                    </h1>
+                    <p class="subtitle">Interface d'administration médicale</p>
+                </div>
+                
+                <!-- NOUVEAU: Bouton de déconnexion -->
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <span style="color: var(--text-light); font-size: 0.9rem;">
+                        <i class="fas fa-user"></i>
+                        Bienvenue, <?= sanitizeText($_SESSION['admin_nom_complet'] ?? 'Admin') ?>
+                    </span>
+                    <a href="deconnexion.php" 
+                       class="action-btn btn-cancel" 
+                       onclick="return confirm('Êtes-vous sûr de vouloir vous déconnecter ?')"
+                       style="text-decoration: none; padding: 10px 15px;">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Déconnexion
+                    </a>
+                </div>
+            </div>
+        </header>
 
         <!-- Messages d'erreur et de succès -->
         <?php if ($error): ?>
@@ -942,500 +1057,619 @@ if (isset($_GET['success'])) {
                             <i class="fas fa-search"></i>
                             Rechercher
                         </button>
-                        </div>
-               </div>
-           </form>
-       </section>
+                    </div>
+                </div>
+            </form>
+        </section>
 
-       <!-- Tableau des rendez-vous -->
-       <section class="table-wrapper">
-           <?php if (!empty($appointments)): ?>
-               <table class="appointments-table">
-                   <thead class="table-header">
-                       <tr>
-                           <th><i class="fas fa-hashtag"></i> ID</th>
-                           <th><i class="fas fa-user"></i> Patient</th>
-                           <th><i class="fas fa-envelope"></i> Contact</th>
-                           <th><i class="fas fa-calendar"></i> Date RDV</th>
-                           <th><i class="fas fa-stethoscope"></i> service</th>
-                           <th><i class="fas fa-comment"></i> Message</th>
-                           <th><i class="fas fa-info-circle"></i> Statut</th>
-                           <th><i class="fas fa-cogs"></i> Actions</th>
-                       </tr>
-                   </thead>
-                   <tbody>
-                       <?php foreach ($appointments as $appointment): ?>
-                       <tr class="table-row">
-                           <td class="table-cell">
-                               <strong style="color: var(--primary);">#<?= sanitizeText($appointment['id_rendez_vous']) ?></strong>
-                           </td>
-                           
-                           <td class="table-cell">
-                               <div class="user-info">
-                                   <div class="user-avatar">
-                                       <?= getInitials($appointment['from_name']) ?>
-                                   </div>
-                                   <div>
-                                       <strong><?= sanitizeText($appointment['from_name']) ?></strong>
-                                       <br>
-                                       <small style="color: var(--text-light);">
-                                           <i class="fas fa-phone"></i> 
-                                           <?= sanitizeText($appointment['phone']) ?>
-                                       </small>
-                                   </div>
-                               </div>
-                           </td>
-                           
-                           <td class="table-cell">
-                               <a href="mailto:<?= sanitizeText($appointment['from_email']) ?>" 
-                                  style="color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 6px; font-size: 0.9rem;">
-                                   <i class="fas fa-envelope"></i>
-                                   <?= truncateText($appointment['from_email'], 25) ?>
-                               </a>
-                           </td>
-                           
-                           <td class="table-cell">
-                               <span style="background: rgba(102, 126, 234, 0.1); padding: 6px 10px; border-radius: 6px; font-weight: 600; font-size: 0.85rem;">
-                                   <i class="fas fa-calendar-alt"></i>
-                                   <?= formatDate($appointment['date_rendez_vous']) ?>
-                               </span>
-                           </td>
-                           
-                           <td class="table-cell">
-                               <span style="background: rgba(102, 126, 234, 0.1); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem;">
-                                   <?= getserviveLabel($appointment['servive'] ?? 'Non défini') ?>
-                               </span>
-                           </td>
-                           
-                           <td class="table-cell">
-                               <div style="max-width: 150px; cursor: help;" 
-                                    title="<?= sanitizeText($appointment['message']) ?>">
-                                   <i class="fas fa-comment-dots" style="color: var(--primary);"></i>
-                                   <?= truncateText($appointment['message'], 30) ?>
-                               </div>
-                           </td>
-                           
-                           <td class="table-cell">
-                               <?php 
-$status = $appointment['statut'] ?? 'en attente';  // Changé de STATUS_PENDING à 'en attente'
-$statusClass = 'status-' . str_replace(' ', '.', $status);  // Changé pour gérer les espaces
-?>
-<span class="status-badge <?= $statusClass ?>">
-    <i class="<?= getStatusIcon($status) ?>"></i>
-    <?= getStatusLabel($status) ?>
-</span>
-                           </td>
-                           
-                           <td class="table-cell">
-                               <div class="actions-group">
-                                   <?php if ($status !== STATUS_CONFIRMED): ?>
-                                       <form method="POST" style="display: inline;">
-                                           <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
-                                           <input type="hidden" name="id" value="<?= $appointment['id_rendez_vous'] ?>">
-                                           <input type="hidden" name="action" value="confirm">
-                                           <button type="submit" class="action-btn btn-confirm" 
-                                                   onclick="return confirm('Confirmer ce rendez-vous ?')">
-                                               <i class="fas fa-check"></i> Confirmer
-                                           </button>
-                                       </form>
-                                   <?php endif; ?>
-                                   
-                                   <?php if ($status !== STATUS_CANCELLED): ?>
-                                       <form method="POST" style="display: inline;">
-                                           <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
-                                           <input type="hidden" name="id" value="<?= $appointment['id_rendez_vous'] ?>">
-                                           <input type="hidden" name="action" value="cancel">
-                                           <button type="submit" class="action-btn btn-cancel"
-                                                   onclick="return confirm('Annuler ce rendez-vous ?')">
-                                               <i class="fas fa-times"></i> Annuler
-                                           </button>
-                                       </form>
-                                   <?php endif; ?>
-                                   
-                                   <?php if ($status !== STATUS_CONFIRMED): ?>
-                                       <button class="action-btn btn-modify" 
-                                               onclick="openModifyModal(
-                                                   '<?= $appointment['id_rendez_vous'] ?>',
-                                                   '<?= $appointment['date_rendez_vous'] ?>',
-                                                   '<?= $appointment['servive'] ?? '' ?>'
-                                               )">
-                                           <i class="fas fa-edit"></i> Modifier
-                                       </button>
-                                   <?php endif; ?>
-                               </div>
-                           </td>
-                       </tr>
-                       <?php endforeach; ?>
-                   </tbody>
-               </table>
-           <?php else: ?>
-               <div class="empty-state">
-                   <i class="fas fa-calendar-times"></i>
-                   <h3>Aucun rendez-vous trouvé</h3>
-                   <p>Il n'y a aucun rendez-vous correspondant à vos critères.</p>
-               </div>
-           <?php endif; ?>
-       </section>
-   </div>
+        <!-- Tableau des rendez-vous -->
+        <section class="table-wrapper">
+            <?php if (!empty($appointments)): ?>
+                <table class="appointments-table">
+                    <thead class="table-header">
+                        <tr>
+                            <th><i class="fas fa-hashtag"></i> ID</th>
+                            <th><i class="fas fa-user"></i> Patient</th>
+                            <th><i class="fas fa-envelope"></i> Contact</th>
+                            <th><i class="fas fa-calendar"></i> Date RDV</th>
+                            <th><i class="fas fa-stethoscope"></i> service</th>
+                            <th><i class="fas fa-comment"></i> Message</th>
+                            <th><i class="fas fa-info-circle"></i> Statut</th>
+                            <th><i class="fas fa-cogs"></i> Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($appointments as $appointment): ?>
+                        <tr class="table-row">
+                            <td class="table-cell">
+                                <strong style="color: var(--primary);">#<?= sanitizeText($appointment['id_rendez_vous']) ?></strong>
+                            </td>
+                            
+                            <td class="table-cell">
+                                <div class="user-info">
+                                    <div class="user-avatar">
+                                        <?= getInitials($appointment['from_name']) ?>
+                                    </div>
+                                    <div>
+                                        <strong><?= sanitizeText($appointment['from_name']) ?></strong>
+                                        <br>
+                                        <small style="color: var(--text-light);">
+                                            <i class="fas fa-phone"></i> 
+                                            <?= sanitizeText($appointment['phone']) ?>
+                                        </small>
+                                    </div>
+                                </div>
+                            </td>
+                            
+                            <td class="table-cell">
+                                <a href="mailto:<?= sanitizeText($appointment['from_email']) ?>" 
+                                   style="color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 6px; font-size: 0.9rem;">
+                                    <i class="fas fa-envelope"></i>
+                                    <?= truncateText($appointment['from_email'], 25) ?>
+                                </a>
+                            </td>
+                            
+                            <td class="table-cell">
+                                <span style="background: rgba(102, 126, 234, 0.1); padding: 6px 10px; border-radius: 6px; font-weight: 600; font-size: 0.85rem;">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <?= formatDate($appointment['date_rendez_vous']) ?>
+                                </span>
+                            </td>
+                            
+                            <td class="table-cell">
+                                <span style="background: rgba(102, 126, 234, 0.1); padding: 4px 8px; border-radius: 4px; font-size: 0.8rem;">
+                                    <?= getserviveLabel($appointment['servive'] ?? 'Non défini') ?>
+                                </span>
+                            </td>
+                            
+                            <td class="table-cell">
+                                <div style="max-width: 150px; cursor: pointer;" 
+                                     onclick="openMessageModal(
+                                         '<?= sanitizeText($appointment['from_name']) ?>',
+                                         '<?= sanitizeText($appointment['from_email']) ?>',
+                                         '<?= formatDate($appointment['date_rendez_vous']) ?>',
+                                         '<?= getserviveLabel($appointment['servive'] ?? 'Non défini') ?>',
+                                         `<?= nl2br(sanitizeText($appointment['message'])) ?>`
+                                     )">
+                                    <i class="fas fa-comment-dots" style="color: var(--primary);"></i>
+                                    <?= truncateText($appointment['message'], 30) ?>
+                                </div>
+                            </td>
+                            
+                            <td class="table-cell">
+                                <?php 
+                                $status = $appointment['statut'] ?? 'en attente';  // Changé de STATUS_PENDING à 'en attente'
+                                $statusClass = 'status-' . str_replace(' ', '.', $status);  // Changé pour gérer les espaces
+                                ?>
+                                <span class="status-badge <?= $statusClass ?>">
+                                    <i class="<?= getStatusIcon($status) ?>"></i>
+                                    <?= getStatusLabel($status) ?>
+                                </span>
+                            </td>
+                            
+                            <td class="table-cell">
+                                <div class="actions-group">
+                                    <!-- Nouveau bouton pour voir le message complet -->
+                                    <button class="action-btn btn-view" 
+                                            onclick="openMessageModal(
+                                                '<?= sanitizeText($appointment['from_name']) ?>',
+                                                '<?= sanitizeText($appointment['from_email']) ?>',
+                                                '<?= formatDate($appointment['date_rendez_vous']) ?>',
+                                                '<?= getserviveLabel($appointment['servive'] ?? 'Non défini') ?>',
+                                                `<?= nl2br(sanitizeText($appointment['message'])) ?>`
+                                            )">
+                                        <i class="fas fa-eye"></i> Voir
+                                    </button>
+                                    
+                                    <?php if ($status !== STATUS_CONFIRMED): ?>
+                                        <form method="POST" style="display: inline;">
+                                            <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
+                                            <input type="hidden" name="id" value="<?= $appointment['id_rendez_vous'] ?>">
+                                            <input type="hidden" name="action" value="confirm">
+                                            <button type="submit" class="action-btn btn-confirm" 
+                                                    onclick="return confirm('Confirmer ce rendez-vous ?')">
+                                                <i class="fas fa-check"></i> Confirmer
+                                            </button>
+                                        </form>
+                                    <?php endif; ?>
+                                    
+                                    <?php if ($status !== STATUS_CANCELLED): ?>
+                                        <form method="POST" style="display: inline;">
+                                            <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
+                                            <input type="hidden" name="id" value="<?= $appointment['id_rendez_vous'] ?>">
+                                            <input type="hidden" name="action" value="cancel">
+                                            <button type="submit" class="action-btn btn-cancel"
+                                                    onclick="return confirm('Annuler ce rendez-vous ?')">
+                                                <i class="fas fa-times"></i> Annuler
+                                            </button>
+                                        </form>
+                                    <?php endif; ?>
+                                    
+                                    <?php if ($status !== STATUS_CONFIRMED): ?>
+                                        <button class="action-btn btn-modify" 
+                                                onclick="openModifyModal(
+                                                    '<?= $appointment['id_rendez_vous'] ?>',
+                                                    '<?= $appointment['date_rendez_vous'] ?>',
+                                                    '<?= $appointment['servive'] ?? '' ?>'
+                                                )">
+                                            <i class="fas fa-edit"></i> Modifier
+                                        </button>
+                                    <?php endif; ?>
+                                </div>
+                            </td>
+                        </tr>
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            <?php else: ?>
+                <div class="empty-state">
+                    <i class="fas fa-calendar-times"></i>
+                    <h3>Aucun rendez-vous trouvé</h3>
+                    <p>Il n'y a aucun rendez-vous correspondant à vos critères.</p>
+                </div>
+            <?php endif; ?>
+        </section>
+    </div>
 
-   <!-- Modal pour modifier un rendez-vous -->
-   <div id="modifyModal" class="modal">
-       <div class="modal-content">
-           <h2 class="modal-title">
-               <i class="fas fa-edit"></i> 
-               Modifier le rendez-vous
-           </h2>
-           
-           <form method="POST" id="modifyForm">
-               <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
-               <input type="hidden" name="id" id="modifyId">
-               <input type="hidden" name="action" value="modify">
-               
-               <div class="form-group">
-                   <label class="form-label" for="modifyDate">
-                       <i class="fas fa-calendar-alt"></i>
-                       Nouvelle date et heure
-                   </label>
-                   <input type="datetime-local" 
-                          name="new_date" 
-                          id="modifyDate" 
-                          class="form-input" 
-                          required>
-               </div>
-               
-               <div class="form-group">
-                   <label class="form-label" for="modifyservive">
-                       <i class="fas fa-stethoscope"></i>
-                       servive médical
-                   </label>
-                   <select name="new_servive" id="modifyservive" class="form-input" required>
-                       <option value="">Sélectionner un servive</option>
-                       <?php foreach (getservives() as $key => $label): ?>
-                           <option value="<?= $key ?>"><?= $label ?></option>
-                       <?php endforeach; ?>
-                   </select>
-               </div>
-               
-               <div class="modal-actions">
-                   <button type="button" class="action-btn btn-cancel" onclick="closeModifyModal()">
-                       <i class="fas fa-times"></i> Annuler
-                   </button>
-                   <button type="submit" class="action-btn btn-confirm">
-                       <i class="fas fa-save"></i> Enregistrer
-                   </button>
-               </div>
-           </form>
-       </div>
-   </div>
+    <!-- Modal pour modifier un rendez-vous -->
+    <div id="modifyModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">
+                <i class="fas fa-edit"></i> 
+                Modifier le rendez-vous
+            </h2>
+            
+            <form method="POST" id="modifyForm">
+                <input type="hidden" name="csrf_token" value="<?= $csrfToken ?>">
+                <input type="hidden" name="id" id="modifyId">
+                <input type="hidden" name="action" value="modify">
+                
+                <div class="form-group">
+                    <label class="form-label" for="modifyDate">
+                        <i class="fas fa-calendar-alt"></i>
+                        Nouvelle date et heure
+                    </label>
+                    <input type="datetime-local" 
+                           name="new_date" 
+                           id="modifyDate" 
+                           class="form-input" 
+                           required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" for="modifyservive">
+                        <i class="fas fa-stethoscope"></i>
+                        service médical
+                    </label>
+                    <select name="new_servive" id="modifyservive" class="form-input" required>
+                        <option value="">Sélectionner un service</option>
+                        <?php foreach (getservives() as $key => $label): ?>
+                            <option value="<?= $key ?>"><?= $label ?></option>
+                        <?php endforeach; ?>
+                    </select>
+                </div>
+                
+                <div class="modal-actions">
+                    <button type="button" class="action-btn btn-cancel" onclick="closeModifyModal()">
+                        <i class="fas fa-times"></i> Annuler
+                    </button>
+                    <button type="submit" class="action-btn btn-confirm">
+                        <i class="fas fa-save"></i> Enregistrer
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 
-<script>
-// Empêcher le retour en arrière après déconnexion
-window.addEventListener('pageshow', function(event) {
-    if (event.persisted) {
-        window.location.reload();
-    }
-});
+    <!-- Nouveau Modal pour afficher le message complet -->
+    <div id="messageModal" class="modal">
+        <div class="modal-content">
+            <h2 class="modal-title">
+                <i class="fas fa-envelope-open-text"></i> 
+                Message du patient
+            </h2>
+            
+            <div class="message-meta">
+                <div class="message-meta-item">
+                    <i class="fas fa-user"></i>
+                    <span id="messagePatientName"></span>
+                </div>
+                <div class="message-meta-item">
+                    <i class="fas fa-envelope"></i>
+                    <span id="messagePatientEmail"></span>
+                </div>
+            </div>
+            
+            <div class="message-meta">
+                <div class="message-meta-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span id="messageAppointmentDate"></span>
+                </div>
+                <div class="message-meta-item">
+                    <i class="fas fa-stethoscope"></i>
+                    <span id="messageService"></span>
+                </div>
+            </div>
+            
+            <div class="message-content" id="messageFullContent"></div>
+            
+            <div class="modal-actions">
+                <button type="button" class="action-btn btn-cancel" onclick="closeMessageModal()">
+                    <i class="fas fa-times"></i> Fermer
+                </button>
+            </div>
+        </div>
+    </div>
 
-// Vérifier périodiquement la session
-setInterval(function() {
-    fetch('check_session.php')
-        .then(response => response.json())
-        .then(data => {
-            if (!data.authenticated) {
-                window.location.href = 'connexion.php?message=session_expired';
+    <script>
+        // Empêcher le retour en arrière après déconnexion
+        window.addEventListener('pageshow', function(event) {
+            if (event.persisted) {
+                window.location.reload();
             }
-        })
-        .catch(() => {
-            // En cas d'erreur, rediriger vers la connexion
-            window.location.href = 'connexion.php?message=session_expired';
         });
-}, 300000); // Vérifier toutes les 5 minutes
-</script>
 
+        // Vérifier périodiquement la session
+        setInterval(function() {
+            fetch('check_session.php')
+                .then(response => response.json())
+                .then(data => {
+                    if (!data.authenticated) {
+                        window.location.href = 'connexion.php?message=session_expired';
+                    }
+                })
+                .catch(() => {
+                    // En cas d'erreur, rediriger vers la connexion
+                    window.location.href = 'connexion.php?message=session_expired';
+                });
+        }, 300000); // Vérifier toutes les 5 minutes
+    </script>
 
-   <script>
-       // Configuration
-       const AppConfig = {
-           debounceDelay: 300,
-           autoRefreshInterval: 300000, // 5 minutes
-           animationDuration: 200
-       };
+    <script>
+        // Configuration
+        const AppConfig = {
+            debounceDelay: 300,
+            autoRefreshInterval: 300000, // 5 minutes
+            animationDuration: 200
+        };
 
-       // Variables globales
-       let modifyModal = null;
-       let debounceTimer = null;
-       let autoRefreshTimer = null;
+        // Variables globales
+        let modifyModal = null;
+        let messageModal = null;
+        let debounceTimer = null;
+        let autoRefreshTimer = null;
 
-       // Initialisation du modal
-       function initModal() {
-           modifyModal = document.getElementById('modifyModal');
-           const modalContent = modifyModal.querySelector('.modal-content');
-           
-           // Fermer en cliquant à l'extérieur
-           modifyModal.addEventListener('click', function(e) {
-               if (e.target === modifyModal) {
-                   closeModifyModal();
-               }
-           });
-           
-           // Fermer avec la touche Escape
-           document.addEventListener('keydown', function(e) {
-               if (e.key === 'Escape' && isModalOpen()) {
-                   closeModifyModal();
-               }
-           });
-       }
+        // Initialisation des modals
+        function initModals() {
+            modifyModal = document.getElementById('modifyModal');
+            messageModal = document.getElementById('messageModal');
+            
+            // Fermer en cliquant à l'extérieur
+            [modifyModal, messageModal].forEach(modal => {
+                modal.addEventListener('click', function(e) {
+                    if (e.target === modal) {
+                        if (modal === modifyModal) closeModifyModal();
+                        if (modal === messageModal) closeMessageModal();
+                    }
+                });
+            });
+            
+            // Fermer avec la touche Escape
+            document.addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    if (modifyModal.style.display === 'flex') closeModifyModal();
+                    if (messageModal.style.display === 'flex') closeMessageModal();
+                }
+            });
+        }
 
-       // Ouvrir le modal de modification
-       function openModifyModal(id, currentDate, currentservive) {
-           document.getElementById('modifyId').value = id;
-           
-           // Formatage de la date
-           if (currentDate) {
-               try {
-                   const date = new Date(currentDate);
-                   if (!isNaN(date.getTime())) {
-                       // Convertir au format datetime-local
-                       const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
-                       document.getElementById('modifyDate').value = localDate.toISOString().slice(0, 16);
-                   }
-               } catch (e) {
-                   console.warn('Erreur formatage date:', e);
-               }
-           }
-           
-           document.getElementById('modifyservive').value = currentservive || '';
-           modifyModal.style.display = 'flex';
-           
-           // Animation d'entrée
-           requestAnimationFrame(() => {
-               const content = modifyModal.querySelector('.modal-content');
-               content.style.opacity = '1';
-               content.style.transform = 'scale(1)';
-           });
-       }
+        // Ouvrir le modal de message
+        function openMessageModal(name, email, date, service, message) {
+            document.getElementById('messagePatientName').textContent = name;
+            document.getElementById('messagePatientEmail').textContent = email;
+            document.getElementById('messageAppointmentDate').textContent = date;
+            document.getElementById('messageService').textContent = service;
+            document.getElementById('messageFullContent').innerHTML = message;
+            
+            messageModal.style.display = 'flex';
+            
+            // Animation d'entrée
+            requestAnimationFrame(() => {
+                const content = messageModal.querySelector('.modal-content');
+                content.style.opacity = '1';
+                content.style.transform = 'scale(1)';
+            });
+        }
 
-       // Fermer le modal
-       function closeModifyModal() {
-           const content = modifyModal.querySelector('.modal-content');
-           content.style.opacity = '0';
-           content.style.transform = 'scale(0.95)';
-           
-           setTimeout(() => {
-               modifyModal.style.display = 'none';
-               document.getElementById('modifyForm').reset();
-           }, AppConfig.animationDuration);
-       }
+        // Fermer le modal de message
+        function closeMessageModal() {
+            const content = messageModal.querySelector('.modal-content');
+            content.style.opacity = '0';
+            content.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                messageModal.style.display = 'none';
+            }, AppConfig.animationDuration);
+        }
 
-       // Vérifier si le modal est ouvert
-       function isModalOpen() {
-           return modifyModal && modifyModal.style.display === 'flex';
-       }
+        // Ouvrir le modal de modification
+        function openModifyModal(id, currentDate, currentservive) {
+            document.getElementById('modifyId').value = id;
+            
+            // Formatage de la date
+            if (currentDate) {
+                try {
+                    const date = new Date(currentDate);
+                    if (!isNaN(date.getTime())) {
+                        // Convertir au format datetime-local
+                        const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60000);
+                        document.getElementById('modifyDate').value = localDate.toISOString().slice(0, 16);
+                    }
+                } catch (e) {
+                    console.warn('Erreur formatage date:', e);
+                }
+            }
+            
+            document.getElementById('modifyservive').value = currentservive || '';
+            modifyModal.style.display = 'flex';
+            
+            // Animation d'entrée
+            requestAnimationFrame(() => {
+                const content = modifyModal.querySelector('.modal-content');
+                content.style.opacity = '1';
+                content.style.transform = 'scale(1)';
+            });
+        }
 
-       // Validation du formulaire
-       function validateModifyForm() {
-           const date = document.getElementById('modifyDate').value;
-           const servive = document.getElementById('modifyservive').value;
-           
-           if (!date || !servive) {
-               showNotification('Veuillez remplir tous les champs', 'error');
-               return false;
-           }
-           
-           // Vérifier que la date n'est pas dans le passé
-           const selectedDate = new Date(date);
-           const now = new Date();
-           
-           if (selectedDate < now) {
-               showNotification('La date ne peut pas être dans le passé', 'error');
-               return false;
-           }
-           
-           return true;
-       }
+        // Fermer le modal de modification
+        function closeModifyModal() {
+            const content = modifyModal.querySelector('.modal-content');
+            content.style.opacity = '0';
+            content.style.transform = 'scale(0.95)';
+            
+            setTimeout(() => {
+                modifyModal.style.display = 'none';
+                document.getElementById('modifyForm').reset();
+            }, AppConfig.animationDuration);
+        }
 
-       // Système de notifications
-       function showNotification(message, type = 'success') {
-           const notification = document.createElement('div');
-           notification.style.cssText = `
-               position: fixed;
-               top: 20px;
-               right: 20px;
-               background: ${type === 'success' ? 'var(--success)' : 'var(--danger)'};
-               color: white;
-               padding: 15px 20px;
-               border-radius: 8px;
-               box-shadow: var(--shadow);
-               z-index: 9999;
-               animation: slideInRight 0.3s ease;
-               max-width: 300px;
-               font-weight: 600;
-           `;
-           
-           notification.innerHTML = `
-               <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-triangle'}"></i>
-               ${message}
-           `;
-           
-           document.body.appendChild(notification);
-           
-           setTimeout(() => {
-               notification.style.animation = 'slideOutRight 0.3s ease';
-               setTimeout(() => notification.remove(), 300);
-           }, 3000);
-       }
+        // Vérifier si un modal est ouvert
+        function isModalOpen() {
+            return (modifyModal && modifyModal.style.display === 'flex') || 
+                   (messageModal && messageModal.style.display === 'flex');
+        }
 
-       // Gestion des filtres avec debounce
-       function initFilters() {
-           const searchInput = document.getElementById('searchFilter');
-           const statusFilter = document.getElementById('statusFilter');
-           const dateFilter = document.getElementById('dateFilter');
-           const form = document.getElementById('filtersForm');
-           
-           // Debounce pour la recherche
-           if (searchInput) {
-               searchInput.addEventListener('input', function() {
-                   clearTimeout(debounceTimer);
-                   debounceTimer = setTimeout(() => {
-                       form.submit();
-                   }, AppConfig.debounceDelay);
-               });
-           }
-           
-           // Soumission immédiate pour les selects
-           if (statusFilter) {
-               statusFilter.addEventListener('change', () => form.submit());
-           }
-           
-           if (dateFilter) {
-               dateFilter.addEventListener('change', () => form.submit());
-           }
-       }
+        // Validation du formulaire
+        function validateModifyForm() {
+            const date = document.getElementById('modifyDate').value;
+            const servive = document.getElementById('modifyservive').value;
+            
+            if (!date || !servive) {
+                showNotification('Veuillez remplir tous les champs', 'error');
+                return false;
+            }
+            
+            // Vérifier que la date n'est pas dans le passé
+            const selectedDate = new Date(date);
+            const now = new Date();
+            
+            if (selectedDate < now) {
+                showNotification('La date ne peut pas être dans le passé', 'error');
+                return false;
+            }
+            
+            return true;
+        }
 
-       // Gestion des états de chargement des boutons
-       function initFormSubmission() {
-           document.querySelectorAll('form').forEach(form => {
-               form.addEventListener('submit', function(e) {
-                   const submitBtn = form.querySelector('button[type="submit"]');
-                   if (submitBtn && !submitBtn.disabled) {
-                       setLoadingState(submitBtn);
-                   }
-               });
-           });
-       }
+        // Système de notifications
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? 'var(--success)' : 'var(--danger)'};
+                color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: var(--shadow);
+                z-index: 9999;
+                animation: slideInRight 0.3s ease;
+                max-width: 300px;
+                font-weight: 600;
+            `;
+            
+            notification.innerHTML = `
+                <i class="fas fa-${type === 'success' ? 'check-circle' : 'exclamation-triangle'}"></i>
+                ${message}
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
 
-       // État de chargement pour les boutons
-       function setLoadingState(button) {
-           const originalText = button.innerHTML;
-           button.classList.add('loading');
-           button.disabled = true;
-           
-           // Ajouter un spinner
-           button.innerHTML = originalText + ' <i class="fas fa-spinner fa-spin"></i>';
-           
-           // Restaurer après timeout de sécurité
-           setTimeout(() => {
-               button.classList.remove('loading');
-               button.disabled = false;
-               button.innerHTML = originalText;
-           }, 5000);
-       }
+        // Gestion des filtres avec debounce
+        function initFilters() {
+            const searchInput = document.getElementById('searchFilter');
+            const statusFilter = document.getElementById('statusFilter');
+            const dateFilter = document.getElementById('dateFilter');
+            const form = document.getElementById('filtersForm');
+            
+            // Debounce pour la recherche
+            if (searchInput) {
+                searchInput.addEventListener('input', function() {
+                    clearTimeout(debounceTimer);
+                    debounceTimer = setTimeout(() => {
+                        form.submit();
+                    }, AppConfig.debounceDelay);
+                });
+            }
+            
+            // Soumission immédiate pour les selects
+            if (statusFilter) {
+                statusFilter.addEventListener('change', () => form.submit());
+            }
+            
+            if (dateFilter) {
+                dateFilter.addEventListener('change', () => form.submit());
+            }
+        }
 
-       // Auto-refresh intelligent
-       function initAutoRefresh() {
-           // Seulement si aucun modal ouvert et pas de recherche active
-           autoRefreshTimer = setInterval(() => {
-               if (!isModalOpen() && !document.getElementById('searchFilter').value) {
-                   // Actualiser silencieusement les données
-                   window.location.reload();
-               }
-           }, AppConfig.autoRefreshInterval);
-       }
+        // Gestion des états de chargement des boutons
+        function initFormSubmission() {
+            document.querySelectorAll('form').forEach(form => {
+                form.addEventListener('submit', function(e) {
+                    const submitBtn = form.querySelector('button[type="submit"]');
+                    if (submitBtn && !submitBtn.disabled) {
+                        setLoadingState(submitBtn);
+                    }
+                });
+            });
+        }
 
-       // Arrêter l'auto-refresh
-       function stopAutoRefresh() {
-           if (autoRefreshTimer) {
-               clearInterval(autoRefreshTimer);
-               autoRefreshTimer = null;
-           }
-       }
+        // État de chargement pour les boutons
+        function setLoadingState(button) {
+            const originalText = button.innerHTML;
+            button.classList.add('loading');
+            button.disabled = true;
+            
+            // Ajouter un spinner
+            button.innerHTML = originalText + ' <i class="fas fa-spinner fa-spin"></i>';
+            
+            // Restaurer après timeout de sécurité
+            setTimeout(() => {
+                button.classList.remove('loading');
+                button.disabled = false;
+                button.innerHTML = originalText;
+            }, 5000);
+        }
 
-       // Optimisation du scroll pour les grandes tables
-       function initTableOptimization() {
-           const tableWrapper = document.querySelector('.table-wrapper');
-           if (tableWrapper) {
-               let ticking = false;
-               tableWrapper.addEventListener('scroll', () => {
-                   if (!ticking) {
-                       requestAnimationFrame(() => {
-                           // Logique de scroll virtualisé si nécessaire
-                           ticking = false;
-                       });
-                       ticking = true;
-                   }
-               });
-           }
-       }
+        // Auto-refresh intelligent
+        function initAutoRefresh() {
+            // Seulement si aucun modal ouvert et pas de recherche active
+            autoRefreshTimer = setInterval(() => {
+                if (!isModalOpen() && !document.getElementById('searchFilter').value) {
+                    // Actualiser silencieusement les données
+                    window.location.reload();
+                }
+            }, AppConfig.autoRefreshInterval);
+        }
 
-       // Initialisation principale
-       document.addEventListener('DOMContentLoaded', function() {
-           initModal();
-           initFilters();
-           initFormSubmission();
-           initAutoRefresh();
-           initTableOptimization();
-           
-           // Validation du formulaire de modification
-           document.getElementById('modifyForm').addEventListener('submit', function(e) {
-               if (!validateModifyForm()) {
-                   e.preventDefault();
-               }
-           });
-           
-           // Nettoyer l'URL du paramètre success
-           if (window.location.search.includes('success=1')) {
-               const url = new URL(window.location);
-               url.searchParams.delete('success');
-               window.history.replaceState({}, '', url);
-           }
-       });
+        // Arrêter l'auto-refresh
+        function stopAutoRefresh() {
+            if (autoRefreshTimer) {
+                clearInterval(autoRefreshTimer);
+                autoRefreshTimer = null;
+            }
+        }
 
-       // Nettoyage lors du déchargement de la page
-       window.addEventListener('beforeunload', function() {
-           stopAutoRefresh();
-           clearTimeout(debounceTimer);
-       });
+        // Optimisation du scroll pour les grandes tables
+        function initTableOptimization() {
+            const tableWrapper = document.querySelector('.table-wrapper');
+            if (tableWrapper) {
+                let ticking = false;
+                tableWrapper.addEventListener('scroll', () => {
+                    if (!ticking) {
+                        requestAnimationFrame(() => {
+                            // Logique de scroll virtualisé si nécessaire
+                            ticking = false;
+                        });
+                        ticking = true;
+                    }
+                });
+            }
+        }
 
-       // Gestion des erreurs JavaScript
-       window.addEventListener('error', function(e) {
-           console.error('Erreur JavaScript:', e.error);
-           // En production, vous pourriez envoyer cette erreur à un servive de logging
-       });
+        // Initialisation principale
+        document.addEventListener('DOMContentLoaded', function() {
+            initModals();
+            initFilters();
+            initFormSubmission();
+            initAutoRefresh();
+            initTableOptimization();
+            
+            // Validation du formulaire de modification
+            document.getElementById('modifyForm').addEventListener('submit', function(e) {
+                if (!validateModifyForm()) {
+                    e.preventDefault();
+                }
+            });
+            
+            // Nettoyer l'URL du paramètre success
+            if (window.location.search.includes('success=1')) {
+                const url = new URL(window.location);
+                url.searchParams.delete('success');
+                window.history.replaceState({}, '', url);
+            }
+        });
 
-       // Ajout des animations CSS
-       const style = document.createElement('style');
-       style.textContent = `
-           @keyframes slideInRight {
-               from { opacity: 0; transform: translateX(100px); }
-               to { opacity: 1; transform: translateX(0); }
-           }
-           @keyframes slideOutRight {
-               from { opacity: 1; transform: translateX(0); }
-               to { opacity: 0; transform: translateX(100px); }
-           }
-           .loading {
-               pointer-events: none;
-               opacity: 0.7;
-           }
-           @media (prefers-reduced-motion: reduce) {
-               *, *::before, *::after {
-                   animation-duration: 0.01ms !important;
-                   animation-iteration-count: 1 !important;
-                   transition-duration: 0.01ms !important;
-               }
-           }
-       `;
-       document.head.appendChild(style);
-   </script>
+        // Nettoyage lors du déchargement de la page
+        window.addEventListener('beforeunload', function() {
+            stopAutoRefresh();
+            clearTimeout(debounceTimer);
+        });
+
+        // Gestion des erreurs JavaScript
+        window.addEventListener('error', function(e) {
+            console.error('Erreur JavaScript:', e.error);
+            // En production, vous pourriez envoyer cette erreur à un servive de logging
+        });
+
+        // Ajout des animations CSS
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { opacity: 0; transform: translateX(100px); }
+                to { opacity: 1; transform: translateX(0); }
+            }
+            @keyframes slideOutRight {
+                from { opacity: 1; transform: translateX(0); }
+                to { opacity: 0; transform: translateX(100px); }
+            }
+            .loading {
+                pointer-events: none;
+                opacity: 0.7;
+            }
+            @media (prefers-reduced-motion: reduce) {
+                *, *::before, *::after {
+                    animation-duration: 0.01ms !important;
+                    animation-iteration-count: 1 !important;
+                    transition-duration: 0.01ms !important;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Amélioration des boutons pour le tactile
+            const buttons = document.querySelectorAll('button, .action-btn');
+            buttons.forEach(button => {
+                button.addEventListener('touchstart', function() {
+                    this.style.transform = 'scale(0.95)';
+                });
+                
+                button.addEventListener('touchend', function() {
+                    this.style.transform = '';
+                });
+            });
+            
+            // Empêcher le zoom sur les inputs
+            const inputs = document.querySelectorAll('input, select, textarea');
+            inputs.forEach(input => {
+                input.addEventListener('touchstart', function(e) {
+                    if (window.innerWidth <= 768) {
+                        e.preventDefault();
+                        this.focus();
+                    }
+                }, { passive: false });
+            });
+        });
+    </script>
 </body>
 </html>

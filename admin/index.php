@@ -30,6 +30,9 @@ switch ($message) {
     case 'access_denied':
         $status_message = '<div class="alert alert-error"><i class="fas fa-exclamation-triangle"></i> Accès refusé. Veuillez vous connecter.</div>';
         break;
+    case 'registered':
+        $status_message = '<div class="alert alert-success"><i class="fas fa-user-check"></i> Inscription réussie ! Vous pouvez maintenant vous connecter.</div>';
+        break;
 }
 
 try {
@@ -155,6 +158,7 @@ if (!isset($_SESSION['csrf_token'])) {
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     
     <style>
+        /* Votre CSS existant reste identique */
         :root {
             --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #6f42c1 100%);
             --primary-color: #667eea;
@@ -536,37 +540,6 @@ if (!isset($_SESSION['csrf_token'])) {
                 padding: 14px 45px;
             }
         }
-        
-        /* Réduction des animations pour accessibilité */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
-        
-        /* Mode sombre préféré */
-        @media (prefers-color-scheme: dark) {
-            .container {
-                background: rgba(26, 32, 44, 0.95);
-                color: #e2e8f0;
-            }
-            
-            .header h1 {
-                color: #e2e8f0;
-            }
-            
-            .form-group input {
-                background: rgba(45, 55, 72, 0.8);
-                color: #e2e8f0;
-                border-color: #4a5568;
-            }
-            
-            .form-group input:focus {
-                background: rgba(45, 55, 72, 1);
-            }
-        }
     </style>
 </head>
 <body>
@@ -584,7 +557,6 @@ if (!isset($_SESSION['csrf_token'])) {
             <?= $status_message ?>
         <?php endif; ?>
         
-        <!-- Vos messages d'erreur et de succès existants -->
         <?php if ($error): ?>
             <div class="alert alert-error" role="alert">
                 <i class="fas fa-exclamation-triangle"></i>
@@ -650,7 +622,7 @@ if (!isset($_SESSION['csrf_token'])) {
                     <input type="checkbox" name="remember_me" id="remember_me">
                     <span>Se souvenir de moi</span>
                 </label>
-                <a href="#" class="forgot-password">Mot de passe oublié ?</a>
+       
             </div>
             
             <button type="submit" class="btn" id="submitBtn">
@@ -660,10 +632,6 @@ if (!isset($_SESSION['csrf_token'])) {
                 </div>
             </button>
         </form>
-        
-        <div class="footer">
-            <p>Pas encore de compte ? <a href="inscription.php">Créer un compte</a></p>
-        </div>
     </div>
 
     <script>
@@ -771,42 +739,6 @@ if (!isset($_SESSION['csrf_token'])) {
                 document.querySelector('.container').style.opacity = '1';
                 document.querySelector('.container').style.transform = 'translateY(0)';
             }, 100);
-            
-            // Protection contre les attaques par force brute côté client
-            const attemptLimit = 3;
-            let attemptCount = parseInt(localStorage.getItem('loginAttempts') || '0');
-            const lastAttempt = parseInt(localStorage.getItem('lastAttempt') || '0');
-            const lockoutTime = 5 * 60 * 1000; // 5 minutes
-            
-            function checkLockout() {
-                if (attemptCount >= attemptLimit) {
-                    const timeLeft = lockoutTime - (Date.now() - lastAttempt);
-                    if (timeLeft > 0) {
-                        submitBtn.disabled = true;
-                        const minutes = Math.ceil(timeLeft / 60000);
-                        submitBtn.querySelector('.btn-content').innerHTML = `<i class="fas fa-clock"></i><span>Bloqué (${minutes}min)</span>`;
-                        
-                        setTimeout(checkLockout, 1000);
-                        return false;
-                    } else {
-                        // Reset après expiration
-                        localStorage.removeItem('loginAttempts');
-                        localStorage.removeItem('lastAttempt');
-                        attemptCount = 0;
-                    }
-                }
-                return true;
-            }
-            
-            checkLockout();
-            
-            form.addEventListener('submit', function() {
-                if (checkLockout()) {
-                    attemptCount++;
-                    localStorage.setItem('loginAttempts', attemptCount.toString());
-                    localStorage.setItem('lastAttempt', Date.now().toString());
-                }
-            });
             
         })();
     </script>

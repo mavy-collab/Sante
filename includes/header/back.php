@@ -162,7 +162,7 @@ if (isset($_GET['status'])) {
             $appointment_id = $_GET['id'] ?? 'N/A';
             $message_content = "
                 <h4>✅ Succès complet !</h4>
-                <p>Votre rendez-vous a été enregistré avec succès (ID: $appointment_id) et l'email de notification a été envoyé.</p>
+                <p>Votre rendez-vous a été enregistré avec succès  et l'email de notification a été envoyé.</p>
                 <p>Nous vous contacterons rapidement pour confirmer votre rendez-vous.</p>
             ";
             break;
